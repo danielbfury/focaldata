@@ -1,14 +1,15 @@
 from abc import ABC, abstractmethod
-from errors import Error
-
-from typing import List
-Embedding = List[float]
+from domain import Embedding, MovieResponse
+from domain.errors import Error
 
 class IEmbeddingService(ABC):
     @abstractmethod
     def embed(self, text: str) -> tuple[Embedding | None, Error | None]:
         pass
 
+
+class IVectorStore(ABC):
+
     @abstractmethod
-    def similarity(self, embedding1: Embedding, embedding2: Embedding) -> float:
+    def query(self, query_vector: Embedding, min_age: int, max_age: int) -> MovieResponse:
         pass
